@@ -1,1 +1,3 @@
-//! Hardware access layer for thermora.
+pub mod hwmon;
+
+pub use hwmon::HwmonMonitor;
