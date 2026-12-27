@@ -21,3 +21,9 @@ pub struct HardwareSnapshot {
     pub fans: Vec<Fan>,
     pub warnings: Vec<String>,
 }
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum SensorValue {
+    TemperatureCelsius(f64),
+    FanRpm(u32),
+}

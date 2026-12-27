@@ -1,3 +1,23 @@
+pub mod backends;
+pub mod capabilities;
+pub mod errors;
 pub mod hwmon;
+pub mod identity;
+pub mod inventory;
+pub mod normalization;
+pub mod nvidia;
+pub mod profile;
+pub mod readings;
+pub mod sampling;
+pub mod unified;
 
+pub use backends::hp::{HpControlProbe, HpFanProbe, probe_hp};
+pub use capabilities::discover_controls;
+pub use errors::SensorReadError;
 pub use hwmon::HwmonMonitor;
+pub use normalization::normalize;
+pub use nvidia::NvidiaMonitor;
+pub use profile::{ControlBlocker, ProfileKind, ProfileReport, SystemIdentity, identify_system};
+pub use readings::read_sensor;
+pub use sampling::{SamplingFrame, collect_frame};
+pub use unified::{BackendSample, NvidiaPolicy, UnifiedFrame, UnifiedMonitor};

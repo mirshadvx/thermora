@@ -4,7 +4,9 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+nvml-wrapper = "0.13.0"
 thermora-core.workspace = true
+thiserror = "2.0.24"
 
 [dev-dependencies]
 tempfile.workspace = true
