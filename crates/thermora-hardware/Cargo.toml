@@ -1,0 +1,10 @@
+[package]
+name = "thermora-hardware"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+thermora-core.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

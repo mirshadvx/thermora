@@ -1,0 +1,16 @@
+[workspace]
+members = [
+    "crates/thermora-core",
+    "crates/thermora-hardware",
+    "crates/thermora-cli",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+thermora-core = { path = "crates/thermora-core" }
+thermora-hardware = { path = "crates/thermora-hardware" }
+tempfile = "3.27.0"

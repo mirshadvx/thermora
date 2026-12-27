@@ -1,0 +1,20 @@
+# Rust compilation artifacts
+/target/
+
+# Frontend dependencies
+node_modules/
+dist/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp

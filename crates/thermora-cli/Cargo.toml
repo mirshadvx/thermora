@@ -1,0 +1,12 @@
+[package]
+name = "thermora-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "thermora"
+path = "src/main.rs"
+
+[dependencies]
+thermora-core.workspace = true
+thermora-hardware.workspace = true
