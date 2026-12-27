@@ -1,0 +1,16 @@
+schema_version = 1
+
+[telemetry]
+sampling_interval_ms = 2000
+nvidia_enabled = false
+
+[history]
+points_per_metric = 300
+max_metrics = 256
+
+[logging]
+level = "info"
+
+[control]
+allow_hardware_control = false
+default_profile = "automatic"

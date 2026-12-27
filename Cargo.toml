@@ -3,6 +3,7 @@ members = [
     "crates/thermora-core",
     "crates/thermora-hardware",
     "crates/thermora-cli",
+    "crates/thermora-daemon",
 ]
 resolver = "3"
 
