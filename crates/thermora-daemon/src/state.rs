@@ -43,6 +43,41 @@ pub struct SharedState {
 }
 
 impl SharedState {
+    pub fn history_points(
+        &self,
+        metric_id: &str,
+        limit: usize,
+    ) -> Result<Option<Vec<thermora_ipc::HistoryPointDto>>, StateError> {
+        let state = self.inner.read().map_err(|_| StateError::Poisoned)?;
+
+        let timeline = state
+            .history
+            .iter()
+            .find(|(id, _)| crate::ipc_mapping::encode_metric_id(id) == metric_id)
+            .map(|(_, timeline)| timeline);
+
+        let Some(timeline) = timeline else {
+            return Ok(None);
+        };
+
+        let mut points = Vec::new();
+
+        for point in timeline.points().iter() {
+            points.push(point);
+        }
+
+        let start = points.len().saturating_sub(limit.min(600));
+
+        let result = points[start..]
+            .iter()
+            .map(|point| crate::ipc_mapping::map_history_point(point))
+            .collect();
+
+        Ok(Some(result))
+    }
+}
+
+impl SharedState {
     pub fn new(config: &DaemonConfig) -> Result<Self, StateError> {
         let history =
             MetricHistoryStore::new(config.history_points_per_metric(), config.max_metrics())

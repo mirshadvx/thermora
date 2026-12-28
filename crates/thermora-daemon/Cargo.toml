@@ -6,6 +6,8 @@ edition = "2024"
 [dependencies]
 thermora-core.workspace = true
 thermora-hardware.workspace = true
+thermora-ipc.workspace = true
+zbus.workspace = true
 tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "signal", "sync", "time"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }

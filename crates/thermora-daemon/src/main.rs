@@ -2,7 +2,7 @@ use std::path::PathBuf;
 
 use clap::Parser;
 
-use thermora_daemon::{DaemonConfig, SharedState, runtime::run_runtime};
+use thermora_daemon::{DaemonConfig, SharedState, ipc::serve_session_bus, runtime::run_runtime};
 
 use thermora_hardware::{NvidiaPolicy, UnifiedMonitor};
 
@@ -18,6 +18,10 @@ struct Args {
     /// Validate configuration without starting the daemon.
     #[arg(long)]
     check_config: bool,
+
+    /// Expose the read-only API on the user session bus
+    #[arg(long)]
+    session_bus: bool,
 }
 
 #[tokio::main]
@@ -72,6 +76,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut interrupt = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::interrupt())?;
 
     let mut terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
+
+    let _dbus_connection = if args.session_bus {
+        let connection = serve_session_bus(state.clone()).await?;
+
+        tracing::info!(
+            service = thermora_ipc::SERVICE_NAME,
+            interface = thermora_ipc::INTERFACE_NAME,
+            object_path = thermora_ipc::OBJECT_PATH,
+            "D-Bus session API started"
+        );
+
+        Some(connection)
+    } else {
+        None
+    };
 
     let nvidia_policy = if settings.nvidia_enabled() {
         NvidiaPolicy::Explicit

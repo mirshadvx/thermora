@@ -48,7 +48,7 @@ where
     let worker_config =
         WorkerConfig::new(settings.sampling_interval()).ok_or(RuntimeError::InvalidWorkerConfig)?;
 
-    let health_monitor = HealthMonitor::new(state.started_at(), settings);
+    let health_monitor = HealthMonitor::new(Instant::now(), settings);
 
     let mut heartbeat = tokio::time::interval(Duration::from_secs(1));
 

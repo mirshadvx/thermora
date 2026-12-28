@@ -8,5 +8,8 @@ name = "thermora"
 path = "src/main.rs"
 
 [dependencies]
+tokio = { version = "1", features = ["rt", "time", "net"] }
+zbus.workspace = true
+thermora-ipc.workspace = true
 thermora-core.workspace = true
 thermora-hardware.workspace = true

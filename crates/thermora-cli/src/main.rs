@@ -36,6 +36,7 @@ fn main() -> io::Result<()> {
 
         Some("telemetry") => return show_telemetry(),
 
+        Some("daemon-metrics") => return ipc_client::run(),
         Some("metrics") => return show_metrics(),
 
         Some("stream") => return stream_metrics(),
@@ -1462,3 +1463,5 @@ fn show_telemetry() -> io::Result<()> {
 
     Ok(())
 }
+
+mod ipc_client;

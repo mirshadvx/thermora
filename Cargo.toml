@@ -3,7 +3,7 @@ members = [
     "crates/thermora-core",
     "crates/thermora-hardware",
     "crates/thermora-cli",
-    "crates/thermora-daemon",
+    "crates/thermora-daemon", "crates/thermora-ipc",
 ]
 resolver = "3"
 
@@ -14,4 +14,6 @@ edition = "2024"
 [workspace.dependencies]
 thermora-core = { path = "crates/thermora-core" }
 thermora-hardware = { path = "crates/thermora-hardware" }
+thermora-ipc = { path = "crates/thermora-ipc" }
 tempfile = "3.27.0"
+zbus = { version = "6", default-features = false, features = ["tokio", "proxy", "service"] }
